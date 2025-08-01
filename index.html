@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Player</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Optional: your external CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav>
+      <div class="circle">
+        <i class="fa-solid fa-angle-left"></i>
+      </div>
+      <div class="circle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </nav>
+
+    <!-- Song Thumbnail and Info -->
+    <img src="./images/music-image.jpg" class="song-img" alt="Song Thumbnail" />
+    <h1>Dandelions</h1>
+    <p>Rudh B</p>
+
+    <!-- Audio File -->
+    <audio id="song">
+      <source src="media/Ruth B. - Dandelions (Lyrics).mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <!-- Progress Slider -->
+    <input type="range" value="0" id="progress" />
+
+    <!-- Player Controls -->
+    <div class="controls">
+      <div><i class="fa-solid fa-backward"></i></div>
+      <div onclick="playPause()"><i class="fa-solid fa-play" id="ctrlIcon"></i></div>
+      <div><i class="fa-solid fa-forward"></i></div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const progress = document.getElementById("progress");
+    const song = document.getElementById("song");
+    const ctrlIcon = document.getElementById("ctrlIcon");
+
+    // Set max duration when song metadata is ready
+    song.onloadedmetadata = function () {
+      progress.max = song.duration;
+    };
+
+    // Toggle play/pause
+    function playPause() {
+      if (song.paused) {
+        song.play();
+        ctrlIcon.classList.remove("fa-play");
+        ctrlIcon.classList.add("fa-pause");
+      } else {
+        song.pause();
+        ctrlIcon.classList.remove("fa-pause");
+        ctrlIcon.classList.add("fa-play");
+      }
+    }
+
+    // Update progress bar as song plays
+    song.addEventListener("timeupdate", () => {
+      progress.value = song.currentTime;
+    });
+
+    // Seek audio position
+    progress.addEventListener("input", () => {
+      song.currentTime = progress.value;
+    });
+  </script>
+</body>
+</html>
